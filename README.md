@@ -136,7 +136,7 @@ For example:
 ### Processing the RGZ classifications
 
 ```bash
-uv run rgz classifications --in=data/radio_classifications.json --out=data/radio_classifications_processed.json --cache=data/cache --subjects=data/radio_subjects_processed.json
+uv run rgz classifications --in=data/radio_classifications.json --out=data/radio_classifications_processed.json --subjects=data/radio_subjects_processed.json
 ```
 
 This will:
