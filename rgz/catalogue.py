@@ -10,7 +10,7 @@ from rgz import consensus
 
 logger = logging.getLogger(__name__)
 
-valid_formats = ("csv", "hdf5", "parquet")
+VALID_OUTPUT_FORMATS = ("csv", "hdf5", "parquet")
 
 
 def generate_catalogues(
@@ -31,10 +31,10 @@ def generate_catalogues(
 
     # Validate format
     fmt = fmt.lower()
-    if fmt not in valid_formats:
+    if fmt not in VALID_OUTPUT_FORMATS:
         raise ValueError(
             f"fmt '{fmt}' is not a valid output file format! "
-            f"fmt must be one of {', '.join(valid_formats)}"
+            f"fmt must be one of {', '.join(VALID_OUTPUT_FORMATS)}"
         )
 
     # Validate output path
