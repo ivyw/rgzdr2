@@ -143,7 +143,7 @@ def aggregate(
 )
 @click.option(
     "--format",
-    type=str,
+    type=click.Choice(rgz.catalogue.VALID_OUTPUT_FORMATS),
 )
 def catalogue(
     consensus: Path,
