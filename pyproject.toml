@@ -9,6 +9,8 @@ dependencies = [
     "requests",
     "matplotlib",
     "pandas",
+    "tables",
+    "pyarrow",
     "tqdm",
     "astropy",
     "astroquery",

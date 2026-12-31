@@ -5,6 +5,7 @@ from pathlib import Path
 
 import click
 
+import rgz.catalogue
 import rgz.classifications
 import rgz.consensus
 import rgz.subjects
@@ -127,6 +128,30 @@ def aggregate(
     rgz.consensus.aggregate(
         subjects, classifications, out, method, max_subset_size=max_subset_size
     )
+
+
+@cli.command()
+@click.option(
+    "--consensus",
+    type=click.Path(resolve_path=True, path_type=Path),
+    help="JSON file with the aggregated RGZ classifications.",
+)
+@click.option(
+    "--out",
+    type=click.Path(resolve_path=True, path_type=Path),
+    help=("TODO: write help"),
+)
+@click.option(
+    "--format",
+    type=click.Choice(rgz.catalogue.VALID_OUTPUT_FORMATS),
+)
+def catalogue(
+    consensus: Path,
+    out: Path,
+    format: str,
+):
+    """Exports host and component catalogues from aggregated subjects."""
+    rgz.catalogue.generate_catalogues(consensus, out_path_prefix=out, fmt=format)
 
 
 if __name__ == "__main__":
