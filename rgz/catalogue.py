@@ -3,7 +3,6 @@
 import json
 import logging
 from pathlib import Path
-import pdb
 
 import pandas as pd
 
@@ -11,7 +10,7 @@ from rgz import consensus
 
 logger = logging.getLogger(__name__)
 
-valid_formats = ["csv", "hdf5"]
+valid_formats = ("csv", "hdf5", "parquet")
 
 
 def generate_catalogues(
@@ -32,7 +31,7 @@ def generate_catalogues(
 
     # Validate format
     fmt = fmt.lower()
-    if not fmt in valid_formats:
+    if fmt not in valid_formats:
         raise ValueError(
             f"fmt '{fmt}' is not a valid output file format! "
             f"fmt must be one of {', '.join(valid_formats)}"
@@ -77,14 +76,17 @@ def generate_catalogues(
     # TODO(hzovaro): get FIRST coords/fluxes
 
     # Save
-    if fmt == "csv":
-        df_sources.drop("components", axis=1).to_csv(out_path_host_cat)
-        df_components.to_csv(out_path_component_cat)
-    elif fmt == "hdf5":
-        df_sources.drop("components", axis=1).to_hdf(out_path_host_cat)
-        df_components.to_hdf(out_path_component_cat)
-    elif fmt == "parquet":
-        df_sources.drop("components", axis=1).to_parquet(out_path_host_cat)
-        df_components.to_parquet(out_path_component_cat)
-    else:
-        raise ValueError(f"Output file format '{fmt}' is not valid!")
+    match fmt:
+        case "csv":
+            df_sources.drop("components", axis=1).to_csv(out_path_host_cat)
+            df_components.to_csv(out_path_component_cat)
+        case "hdf5":
+            df_sources.drop("components", axis=1).to_hdf(
+                out_path_host_cat, key="source", mode="w"
+            )
+            df_components.to_hdf(out_path_component_cat, key="source", mode="w")
+        case "parquet":
+            df_sources.drop("components", axis=1).to_parquet(out_path_host_cat)
+            df_components.to_parquet(out_path_component_cat)
+        case _:
+            raise ValueError(f"Output file format '{fmt}' is not valid!")
